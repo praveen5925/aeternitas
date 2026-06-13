@@ -8,8 +8,7 @@ const Product = require('./models/Product');
 dotenv.config();
 
 const seed = async () => {
-  await mongoose.connect(process.env.MONGO_URI);
-  console.log('Connected, seeding...');
+  console.log('Seeding database...');
 
   await User.deleteMany({});
   await Category.deleteMany({});
@@ -52,7 +51,14 @@ const seed = async () => {
 
   await Product.insertMany(products.map(p => ({ ...p, slug: p.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') })));
   console.log('Database seeded!');
-  process.exit(0);
 };
 
-seed().catch(err => { console.error(err); process.exit(1); });
+if (require.main === module) {
+  dotenv.config();
+  mongoose.connect(process.env.MONGO_URI)
+    .then(() => seed())
+    .then(() => process.exit(0))
+    .catch(err => { console.error(err); process.exit(1); });
+}
+
+module.exports = seed;

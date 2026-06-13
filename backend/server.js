@@ -6,7 +6,6 @@ const connectDB = require('./config/db');
 const { errorHandler } = require('./middleware/error');
 
 dotenv.config();
-connectDB();
 
 const app = express();
 app.use(cors());
@@ -36,5 +35,14 @@ if (process.env.NODE_ENV === 'production') {
 
 app.use(errorHandler);
 
-const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+const start = async () => {
+  await connectDB();
+  if (process.env.SEED_DB === 'true') {
+    await require('./seed')();
+    console.log('Database seeded successfully');
+  }
+  const PORT = process.env.PORT || 5000;
+  app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+};
+
+start();
