@@ -1,0 +1,58 @@
+const mongoose = require('mongoose');
+const dotenv = require('dotenv');
+const bcrypt = require('bcryptjs');
+const User = require('./models/User');
+const Category = require('./models/Category');
+const Product = require('./models/Product');
+
+dotenv.config();
+
+const seed = async () => {
+  await mongoose.connect(process.env.MONGO_URI);
+  console.log('Connected, seeding...');
+
+  await User.deleteMany({});
+  await Category.deleteMany({});
+  await Product.deleteMany({});
+
+  const admin = await User.create({
+    name: 'Praveen', email: 'ironman.056881@gmail.com',
+    password: 'patanahi01', isAdmin: true, isVerified: true,
+  });
+
+  const user = await User.create({
+    name: 'Priya Sharma', email: 'priya@test.com',
+    password: 'test123', isVerified: true,
+  });
+
+  const categoryData = [
+    { name: 'Bridal Sets', image: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=400' },
+    { name: 'Necklaces', image: 'https://images.unsplash.com/photo-1515562141589-67f0d123c9b1?w=400' },
+    { name: 'Earrings', image: 'https://images.unsplash.com/photo-1535632066927-ab7c8ab60908?w=400' },
+    { name: 'Rings', image: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=400' },
+    { name: 'Bangles', image: 'https://images.unsplash.com/photo-1603975213740-c0ed7f09dcd0?w=400' },
+    { name: 'Temple Jewelry', image: 'https://images.unsplash.com/photo-1601979036125-f7ed9bb853b2?w=400' },
+    { name: 'Pearls', image: 'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=400' },
+    { name: 'Diamond Collection', image: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=400' },
+  ].map(c => ({ ...c, slug: c.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') }));
+  const categories = await Category.insertMany(categoryData);
+
+  const products = [
+    { name: 'Royal Diamond Necklace', category: categories[1]._id, price: 245000, originalPrice: 285000, images: ['https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=500'], description: 'Exquisite diamond necklace with 18K gold setting.', metal: 'Gold', purity: '18K', weight: '25g', diamondCarat: '5.2', rating: 4.8, numReviews: 24, stock: 5, isFeatured: true, isBestSeller: true },
+    { name: 'Gold Temple Necklace', category: categories[0]._id, price: 185000, images: ['https://images.unsplash.com/photo-1601979036125-f7ed9bb853b2?w=500'], description: 'Traditional temple jewelry handcrafted in 22K gold.', metal: 'Gold', purity: '22K', weight: '35g', rating: 4.9, numReviews: 18, stock: 3, isFeatured: true, isBestSeller: true },
+    { name: 'Pearl Drop Earrings', category: categories[2]._id, price: 45000, originalPrice: 55000, images: ['https://images.unsplash.com/photo-1535632066927-ab7c8ab60908?w=500'], description: 'Elegant pearl drop earrings in gold.', metal: 'Gold', purity: '18K', weight: '8g', rating: 4.6, numReviews: 31, stock: 10, isFeatured: true },
+    { name: 'Solitaire Diamond Ring', category: categories[3]._id, price: 125000, images: ['https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=500'], description: 'Classic solitaire diamond ring in platinum.', metal: 'Platinum', purity: '950', weight: '6g', diamondCarat: '1.5', rating: 4.9, numReviews: 42, stock: 7, isFeatured: true, isBestSeller: true },
+    { name: 'Gold Jhumka Earrings', category: categories[2]._id, price: 32000, images: ['https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=500'], description: 'Traditional gold jhumka with meenakari work.', metal: 'Gold', purity: '22K', weight: '12g', rating: 4.7, numReviews: 56, stock: 15, isFeatured: true, isBestSeller: true },
+    { name: 'Rose Gold Bangle Set', category: categories[4]._id, price: 78000, images: ['https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=500'], description: 'Set of 3 rose gold bangles with floral design.', metal: 'Rose Gold', purity: '18K', weight: '18g', rating: 4.5, numReviews: 22, stock: 8, isFeatured: true },
+    { name: 'Diamond Stud Earrings', category: categories[7]._id, price: 65000, images: ['https://images.unsplash.com/photo-1535632066927-ab7c8ab60908?w=500'], description: 'Brilliant diamond studs in white gold.', metal: 'White Gold', purity: '18K', weight: '4g', diamondCarat: '1.0', rating: 4.8, numReviews: 37, stock: 12, isFeatured: true, isBestSeller: true },
+    { name: 'Temple Pendant Set', category: categories[5]._id, price: 95000, images: ['https://images.unsplash.com/photo-1601979036125-f7ed9bb853b2?w=500'], description: 'Lakshmi deity pendant with chain.', metal: 'Gold', purity: '22K', weight: '20g', rating: 4.9, numReviews: 15, stock: 4, isFeatured: true },
+    { name: 'Gold Mangalsutra', category: categories[0]._id, price: 55000, images: ['https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=500'], description: 'Traditional gold mangalsutra with black beads.', metal: 'Gold', purity: '22K', weight: '16g', rating: 4.7, numReviews: 28, stock: 6, isFeatured: false, isBestSeller: true },
+    { name: 'Pearl Choker Necklace', category: categories[6]._id, price: 38000, images: ['https://images.unsplash.com/photo-1515562141589-67f0d123c9b1?w=500'], description: 'Freshwater pearl choker with gold clasp.', metal: 'Gold', purity: '18K', weight: '14g', rating: 4.4, numReviews: 19, stock: 9, isFeatured: true },
+  ];
+
+  await Product.insertMany(products.map(p => ({ ...p, slug: p.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') })));
+  console.log('Database seeded!');
+  process.exit(0);
+};
+
+seed().catch(err => { console.error(err); process.exit(1); });

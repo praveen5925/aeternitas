@@ -1,0 +1,22 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { @apply font-sans bg-cream text-luxury; }
+  ::selection { @apply bg-gold text-luxury; }
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { @apply bg-cream; }
+  ::-webkit-scrollbar-thumb { @apply bg-gold rounded-full; }
+}
+
+@layer components {
+  .btn-primary { @apply bg-gold text-luxury px-8 py-3 font-semibold uppercase tracking-wider text-sm transition-all duration-300 hover:bg-gold-dark hover:shadow-lg hover:shadow-gold/30; }
+  .btn-outline { @apply border-2 border-gold text-gold px-8 py-3 font-semibold uppercase tracking-wider text-sm transition-all duration-300 hover:bg-gold hover:text-luxury; }
+  .btn-maroon { @apply bg-maroon text-cream px-8 py-3 font-semibold uppercase tracking-wider text-sm transition-all duration-300 hover:bg-maroon-light; }
+  .section-title { @apply text-3xl md:text-4xl font-serif font-bold text-center mb-12 text-luxury; }
+  .section-subtitle { @apply text-center text-luxury/60 mb-2 uppercase tracking-[4px] text-sm font-medium; }
+  .glass { @apply bg-white/20 backdrop-blur-md border border-white/30 shadow-xl; }
+  .card { @apply bg-white rounded-none shadow-lg hover:shadow-2xl transition-all duration-500; }
+}

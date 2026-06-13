@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 750" width="1000" height="750">
+  <defs>
+    <style>
+      .title { font: bold 20px Times New Roman; fill: #1a1a2e; }
+      .class-name { font: bold 14px Times New Roman; fill: #fff; }
+      .attr { font: 11px Consolas; fill: #1a1a2e; }
+      .method { font: 11px Consolas; fill: #800020; }
+      .rel { font: 11px Times New Roman; fill: #555; }
+    </style>
+  </defs>
+
+  <text x="500" y="35" text-anchor="middle" class="title">UML Class Diagram</text>
+  <text x="500" y="55" text-anchor="middle" font="14px Times New Roman" fill="#666">AETERNITAS - System Classes and Relationships</text>
+
+  <!-- ============ CLASS: User ============ -->
+  <g transform="translate(40,80)">
+    <rect x="0" y="0" width="220" height="30" rx="3" ry="3" fill="#1a1a2e"/>
+    <text x="110" y="20" text-anchor="middle" class="class-name">User</text>
+    <rect x="0" y="30" width="220" height="120" fill="#f9f6f0" stroke="#1a1a2e" stroke-width="1.5"/>
+    <text x="8" y="48" class="attr">- name: String</text>
+    <text x="8" y="64" class="attr">- email: String</text>
+    <text x="8" y="80" class="attr">- password: String</text>
+    <text x="8" y="96" class="attr">- isAdmin: Boolean</text>
+    <text x="8" y="112" class="attr">- address: Object</text>
+    <text x="8" y="130" class="attr">- phone: String</text>
+    <line x1="0" y1="138" x2="220" y2="138" stroke="#1a1a2e" stroke-width="1"/>
+    <text x="8" y="153" class="method">+ login() : Token</text>
+    <text x="8" y="169" class="method">+ register() : User</text>
+    <text x="8" y="185" class="method">+ updateProfile() : User</text>
+    <rect x="0" y="138" width="220" height="55" fill="#fdf6ec" stroke="#1a1a2e" stroke-width="1.5"/>
+  </g>
+
+  <!-- ============ CLASS: Product ============ -->
+  <g transform="translate(390,80)">
+    <rect x="0" y="0" width="240" height="30" rx="3" ry="3" fill="#1a1a2e"/>
+    <text x="120" y="20" text-anchor="middle" class="class-name">Product</text>
+    <rect x="0" y="30" width="240" height="140" fill="#f9f6f0" stroke="#1a1a2e" stroke-width="1.5"/>
+    <text x="8" y="48" class="attr">- name: String</text>
+    <text x="8" y="64" class="attr">- category: ObjectId</text>
+    <text x="8" y="80" class="attr">- images: String[]</text>
+    <text x="8" y="96" class="attr">- price: Number</text>
+    <text x="8" y="112" class="attr">- metal: String</text>
+    <text x="8" y="128" class="attr">- purity: String</text>
+    <text x="8" y="144" class="attr">- rating: Number</text>
+    <text x="8" y="160" class="attr">- stock: Number</text>
+    <line x1="0" y1="168" x2="240" y2="168" stroke="#1a1a2e" stroke-width="1"/>
+    <rect x="0" y="168" width="240" height="40" fill="#fdf6ec" stroke="#1a1a2e" stroke-width="1.5"/>
+    <text x="8" y="185" class="method">+ create() : Product</text>
+    <text x="8" y="201" class="method">+ update() : Product</text>
+  </g>
+
+  <!-- ============ CLASS: Order ============ -->
+  <g transform="translate(720,80)">
+    <rect x="0" y="0" width="230" height="30" rx="3" ry="3" fill="#1a1a2e"/>
+    <text x="115" y="20" text-anchor="middle" class="class-name">Order</text>
+    <rect x="0" y="30" width="230" height="130" fill="#f9f6f0" stroke="#1a1a2e" stroke-width="1.5"/>
+    <text x="8" y="48" class="attr">- user: ObjectId</text>
+    <text x="8" y="64" class="attr">- orderItems: Array</text>
+    <text x="8" y="80" class="attr">- totalPrice: Number</text>
+    <text x="8" y="96" class="attr">- isPaid: Boolean</text>
+    <text x="8" y="112" class="attr">- isDelivered: Boolean</text>
+    <text x="8" y="128" class="attr">- status: String</text>
+    <line x1="0" y1="136" x2="230" y2="136" stroke="#1a1a2e" stroke-width="1"/>
+    <rect x="0" y="158" width="230" height="25" fill="#fdf6ec" stroke="#1a1a2e" stroke-width="1.5"/>
+    <text x="8" y="175" class="method">+ placeOrder() : Order</text>
+  </g>
+
+  <!-- ============ CLASS: Cart ============ -->
+  <g transform="translate(40,380)">
+    <rect x="0" y="0" width="200" height="30" rx="3" ry="3" fill="#1a1a2e"/>
+    <text x="100" y="20" text-anchor="middle" class="class-name">Cart</text>
+    <rect x="0" y="30" width="200" height="95" fill="#f9f6f0" stroke="#1a1a2e" stroke-width="1.5"/>
+    <text x="8" y="48" class="attr">- user: ObjectId</text>
+    <text x="8" y="64" class="attr">- items: CartItem[]</text>
+    <line x1="0" y1="110" x2="200" y2="110" stroke="#1a1a2e" stroke-width="1"/>
+    <rect x="0" y="125" width="200" height="40" fill="#fdf6ec" stroke="#1a1a2e" stroke-width="1.5"/>
+    <text x="8" y="142" class="method">+ addItem() : void</text>
+    <text x="8" y="158" class="method">+ removeItem() : void</text>
+  </g>
+
+  <!-- ============ CLASS: Review ============ -->
+  <g transform="translate(720,380)">
+    <rect x="0" y="0" width="200" height="30" rx="3" ry="3" fill="#1a1a2e"/>
+    <text x="100" y="20" text-anchor="middle" class="class-name">Review</text>
+    <rect x="0" y="30" width="200" height="95" fill="#f9f6f0" stroke="#1a1a2e" stroke-width="1.5"/>
+    <text x="8" y="48" class="attr">- user: ObjectId</text>
+    <text x="8" y="64" class="attr">- product: ObjectId</text>
+    <text x="8" y="80" class="attr">- rating: Number</text>
+    <text x="8" y="96" class="attr">- comment: String</text>
+    <line x1="0" y1="110" x2="200" y2="110" stroke="#1a1a2e" stroke-width="1"/>
+    <rect x="0" y="125" width="200" height="25" fill="#fdf6ec" stroke="#1a1a2e" stroke-width="1.5"/>
+    <text x="8" y="142" class="method">+ createReview() : Review</text>
+  </g>
+
+  <!-- ============ CLASS: Category ============ -->
+  <g transform="translate(390,420)">
+    <rect x="0" y="0" width="200" height="30" rx="3" ry="3" fill="#1a1a2e"/>
+    <text x="100" y="20" text-anchor="middle" class="class-name">Category</text>
+    <rect x="0" y="30" width="200" height="75" fill="#f9f6f0" stroke="#1a1a2e" stroke-width="1.5"/>
+    <text x="8" y="48" class="attr">- name: String</text>
+    <text x="8" y="64" class="attr">- slug: String</text>
+    <text x="8" y="80" class="attr">- image: String</text>
+    <line x1="0" y1="90" x2="200" y2="90" stroke="#1a1a2e" stroke-width="1"/>
+    <rect x="0" y="105" width="200" height="25" fill="#fdf6ec" stroke="#1a1a2e" stroke-width="1.5"/>
+    <text x="8" y="122" class="method">+ getCategories() : []</text>
+  </g>
+
+  <!-- ============ Relationships ============ -->
+  <!-- User to Cart -->
+  <line x1="240" y1="430" x2="280" y2="430" stroke="#1a1a2e" stroke-width="1.5"/>
+  <line x1="280" y1="430" x2="280" y2="435" stroke="#1a1a2e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="260" y="420" class="rel">1</text>
+  <text x="290" y="420" class="rel">1</text>
+
+  <!-- User to Order -->
+  <line x1="260" y1="380" x2="720" y2="210" stroke="#1a1a2e" stroke-width="1.5" stroke-dasharray="6,3"/>
+  <text x="480" y="290" class="rel">1 : places : *</text>
+
+  <!-- User to Review -->
+  <line x1="240" y1="420" x2="720" y2="430" stroke="#1a1a2e" stroke-width="1.5"/>
+  <text x="480" y="415" class="rel">1 : writes : *</text>
+
+  <!-- Product to Category -->
+  <line x1="390" y1="300" x2="390" y2="420" stroke="#1a1a2e" stroke-width="1.5"/>
+  <text x="370" y="370" class="rel">* belongs to 1</text>
+
+  <!-- Product to Review -->
+  <line x1="630" y1="250" x2="720" y2="430" stroke="#1a1a2e" stroke-width="1.5" stroke-dasharray="6,3"/>
+  <text x="650" y="340" class="rel">1 : has : *</text>
+
+  <!-- Order to Product -->
+  <line x1="720" y1="210" x2="630" y2="300" stroke="#1a1a2e" stroke-width="1.5" stroke-dasharray="3,3"/>
+  <text x="630" y="270" class="rel">* contains *</text>
+
+  <!-- Legend -->
+  <g transform="translate(40,580)">
+    <rect x="0" y="0" width="900" height="80" fill="#fafafa" stroke="#ccc" stroke-width="1" rx="5"/>
+    <text x="450" y="20" text-anchor="middle" font="bold 14px Times New Roman" fill="#1a1a2e">Legend</text>
+    <rect x="30" y="35" width="12" height="12" fill="#1a1a2e"/>
+    <text x="48" y="46" font="12px Times New Roman">Class</text>
+    <line x1="130" y1="42" x2="180" y2="42" stroke="#1a1a2e" stroke-width="1.5"/>
+    <text x="188" y="46" font="12px Times New Roman">Association</text>
+    <line x1="320" y1="42" x2="370" y2="42" stroke="#1a1a2e" stroke-width="1.5" stroke-dasharray="6,3"/>
+    <text x="378" y="46" font="12px Times New Roman">Dependency</text>
+    <line x1="520" y1="42" x2="570" y2="42" stroke="#1a1a2e" stroke-width="1.5" stroke-dasharray="3,3"/>
+    <text x="578" y="46" font="12px Times New Roman">Aggregation</text>
+    <text x="30" y="68" font="11px Consolas" fill="#1a1a2e">- attribute : Type</text>
+    <text x="200" y="68" font="11px Consolas" fill="#800020">+ method() : Return</text>
+  </g>
+</svg>
