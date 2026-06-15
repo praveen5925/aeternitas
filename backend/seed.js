@@ -49,7 +49,20 @@ const seed = async () => {
     { name: 'Pearl Choker Necklace', category: categories[6]._id, price: 38000, images: ['https://images.unsplash.com/photo-1515562141589-67f0d123c9b1?w=500'], description: 'Freshwater pearl choker with gold clasp.', metal: 'Gold', purity: '18K', weight: '14g', rating: 4.4, numReviews: 19, stock: 9, isFeatured: true },
   ];
 
-  await Product.insertMany(products.map(p => ({ ...p, slug: p.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') })));
+  const allProducts = [
+    ...products,
+    { name: 'Kundan Chandelier Earrings', category: categories[2]._id, price: 28000, originalPrice: 35000, images: ['/images/img14.jpg'], description: 'Handcrafted Kundan earrings with intricate meenakari work, perfect for weddings.', metal: 'Gold', purity: '22K', weight: '15g', rating: 4.6, numReviews: 12, stock: 8, isFeatured: true },
+    { name: 'Antique Gold Necklace Set', category: categories[0]._id, price: 165000, images: ['/images/img17.jpg'], description: 'Traditional antique finish necklace set with matching earrings.', metal: 'Gold', purity: '22K', weight: '40g', rating: 4.7, numReviews: 9, stock: 3, isFeatured: true, isBestSeller: true },
+    { name: 'Diamond Halo Ring', category: categories[3]._id, price: 95000, originalPrice: 115000, images: ['/images/img18.jpg'], description: 'Stunning diamond halo ring in rose gold setting.', metal: 'Rose Gold', purity: '18K', weight: '5g', diamondCarat: '1.2', rating: 4.9, numReviews: 33, stock: 6, isFeatured: true, isBestSeller: true },
+    { name: 'Gold Filigree Earrings', category: categories[2]._id, price: 22000, images: ['/images/img19.jpg'], description: 'Lightweight filigree earrings with floral motif design.', metal: 'Gold', purity: '18K', weight: '6g', rating: 4.4, numReviews: 21, stock: 14, isFeatured: true },
+    { name: 'Pearl & Gold Bracelet', category: categories[4]._id, price: 42000, originalPrice: 52000, images: ['/images/img21.jpg'], description: 'Elegant freshwater pearl bracelet with gold accents.', metal: 'Gold', purity: '18K', weight: '10g', rating: 4.5, numReviews: 16, stock: 11, isFeatured: true },
+    { name: 'Gold Hoop Earrings', category: categories[2]._id, price: 18000, images: ['/images/img22.jpg'], description: 'Classic gold hoop earrings with a modern twist.', metal: 'Gold', purity: '22K', weight: '8g', rating: 4.3, numReviews: 45, stock: 20, isFeatured: false, isBestSeller: true },
+    { name: 'Bridal Diamond Necklace', category: categories[7]._id, price: 320000, originalPrice: 380000, images: ['/images/img13.jpg'], description: 'Magnificent bridal diamond necklace with emerald accents.', metal: 'White Gold', purity: '18K', weight: '30g', diamondCarat: '6.5', rating: 4.9, numReviews: 8, stock: 2, isFeatured: true, isBestSeller: true },
+    { name: 'Engagement Ring Set', category: categories[3]._id, price: 145000, images: ['/images/img15.jpg'], description: 'Beautiful engagement ring set with matching band.', metal: 'Platinum', purity: '950', weight: '7g', diamondCarat: '2.0', rating: 4.8, numReviews: 27, stock: 5, isFeatured: true },
+    { name: 'Gold Chain Necklace', category: categories[1]._id, price: 52000, images: ['/images/img16.jpg'], description: 'Premium gold chain necklace with intricate links.', metal: 'Gold', purity: '22K', weight: '22g', rating: 4.6, numReviews: 14, stock: 9, isFeatured: false },
+    { name: 'Temple Earrings Collection', category: categories[5]._id, price: 35000, originalPrice: 42000, images: ['/images/img20.jpg'], description: 'Traditional temple design earrings with deity motifs.', metal: 'Gold', purity: '22K', weight: '16g', rating: 4.7, numReviews: 11, stock: 7, isFeatured: true },
+  ];
+  await Product.insertMany(allProducts.map(p => ({ ...p, slug: p.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') })));
   console.log('Database seeded!');
 };
 
