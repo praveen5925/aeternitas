@@ -165,4 +165,4 @@ GitHub: https://github.com/praveen5925
 
 ## 📄 License
 
-This project is created for learning, portfolio, and educational purposes.
+This project is created for learning.
