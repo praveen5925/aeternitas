@@ -16,7 +16,8 @@ AETERNITAS is a full-stack MERN e-commerce application for luxury jewellery shop
 * ⚡ Fast React + Vite Frontend
 * 🌐 RESTful API Backend
 
----
+---removing these project 
+
 
 ## 🛠️ Tech Stack
 
